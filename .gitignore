@@ -1,0 +1,11 @@
+.browser*
+*.sqlite*
+admin-password.txt
+check.*
+*.log
+.env
+
+
+SenSulu-B2B.zip
+import.json
+init.cjs

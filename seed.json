@@ -1,0 +1,1695 @@
+{
+  "title": "Оптовый каталог",
+  "intro": "Соберите заказ и рассчитайте потенциальную прибыль",
+  "terms": "Первая закупка от 300 000 ₸ рекомендована. Условия получения тестеров и наличие уточните у менеджера. Комплектацию подтверждает склад.",
+  "manager": "77000254996",
+  "logo": "images/logo-black.svg",
+  "banner": "images/all.webp",
+  "button": "Оформить заявку",
+  "message": "Sen Sulu · Предварительная заявка",
+  "accent": "#a65064",
+  "currency": "KZT",
+  "currencies": [
+    "KZT",
+    "USD",
+    "RUB"
+  ],
+  "recommend": {
+    "KZT": 300000
+  },
+  "minimum": {},
+  "strict": false,
+  "levels": [],
+  "tester": 0,
+  "repeat": false,
+  "group": false,
+  "coef": {
+    "KZT": 1,
+    "USD": 1,
+    "RUB": 1
+  },
+  "formula": {
+    "cost": "q*w",
+    "sales": "q*r",
+    "discount": "0",
+    "total": "sum-discount",
+    "revenue": "retail",
+    "profit": "revenue-total"
+  },
+  "categories": [
+    {
+      "id": "mascara",
+      "name": "Тушь"
+    },
+    {
+      "id": "contour",
+      "name": "Контуринг"
+    },
+    {
+      "id": "blush",
+      "name": "Румяна"
+    },
+    {
+      "id": "gloss",
+      "name": "Блески для губ"
+    },
+    {
+      "id": "lipliner",
+      "name": "Карандаши губ"
+    },
+    {
+      "id": "sparkle",
+      "name": "Спарклы"
+    },
+    {
+      "id": "concealer",
+      "name": "Консилеры"
+    },
+    {
+      "id": "powder",
+      "name": "Пудра"
+    },
+    {
+      "id": "browpencil",
+      "name": "Карандаши бр."
+    },
+    {
+      "id": "puff",
+      "name": "Пуховки"
+    },
+    {
+      "id": "browgel",
+      "name": "Гели для бровей"
+    },
+    {
+      "id": "bbcream",
+      "name": "BB крем"
+    },
+    {
+      "id": "eyeliner",
+      "name": "Подводка"
+    },
+    {
+      "id": "eyeshadow",
+      "name": "Тени"
+    },
+    {
+      "id": "fixer",
+      "name": "Фиксатор"
+    },
+    {
+      "id": "sets",
+      "name": "Наборы"
+    },
+    {
+      "id": "foundation",
+      "name": "Тональный крем Hydra Skin SPF 36"
+    },
+    {
+      "id": "primer",
+      "name": "Праймер"
+    }
+  ],
+  "products": [
+    {
+      "id": "g01",
+      "sku": "g01",
+      "crm": 97,
+      "category": "gloss",
+      "title": "Блеск для губ 4,5 гр",
+      "shade": "01 Элегантный нюд",
+      "desc": "Элегантный нюд с лёгким переливом.",
+      "photos": [
+        "images/gloss01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3750,
+          7200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "m01",
+      "sku": "m01",
+      "crm": 25,
+      "category": "mascara",
+      "title": "Тушь 7,5 гр",
+      "shade": "01 Чёрный",
+      "desc": "Ультрачерный объем и удлинение эффект",
+      "photos": [
+        "images/maskara-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2400,
+          4800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "cn01",
+      "sku": "cn01",
+      "crm": 37,
+      "category": "contour",
+      "title": "Контуринг",
+      "shade": "01 Вечерний макияж",
+      "desc": "Для более выраженного скульптурирования.",
+      "photos": [
+        "images/contour_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          11900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "b02",
+      "sku": "b02",
+      "crm": 77,
+      "category": "blush",
+      "title": "Румяна в стике 7.5 гр",
+      "shade": "02 Тёплый нюд",
+      "desc": "Тёплый нюд",
+      "photos": [
+        "images/Blush_Stick_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          9900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "s01",
+      "sku": "s01",
+      "crm": 145,
+      "category": "sparkle",
+      "title": "Спарклы для век 1,5 гр",
+      "shade": "01",
+      "desc": "Холодное серебряное сияние.",
+      "photos": [
+        "images/sparkle_01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          6500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "l01",
+      "sku": "l01",
+      "crm": 117,
+      "category": "lipliner",
+      "title": "Карандаш для губ 0,4гр",
+      "shade": "01 Тёмно-шоколадный",
+      "desc": "Глубокий тёмно-шоколадный оттенок.",
+      "photos": [
+        "images/lipliner_01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1600,
+          2850
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "p01",
+      "sku": "p01",
+      "crm": 181,
+      "category": "powder",
+      "title": "Минеральная пудра 10 гр",
+      "shade": "01",
+      "desc": "Прозрачный оттенок.",
+      "photos": [
+        "images/powder-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          4000,
+          7800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-265",
+      "sku": "bitrix-265",
+      "crm": 265,
+      "category": "foundation",
+      "title": "Тональный крем Hydra Skin SPF 36 01",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/hydra-skin-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6000,
+          10500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "m02",
+      "sku": "m02",
+      "crm": 29,
+      "category": "mascara",
+      "title": "Тушь 7,5 гр",
+      "shade": "02 Светло-коричневый",
+      "desc": "Насыщенный коричневый взгляд",
+      "photos": [
+        "images/maskara-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2400,
+          4800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "m03",
+      "sku": "m03",
+      "crm": 33,
+      "category": "mascara",
+      "title": "Тушь 7,5 гр",
+      "shade": "03 Тёмно-синий",
+      "desc": "Яркий синий взгляд",
+      "photos": [
+        "images/maskara-03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2400,
+          4800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "cn02",
+      "sku": "cn02",
+      "crm": 41,
+      "category": "contour",
+      "title": "Контуринг",
+      "shade": "02 Универсальный тон",
+      "desc": "Универсальный, подходит большинству.",
+      "photos": [
+        "images/contour_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          11900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "cn03",
+      "sku": "cn03",
+      "crm": 45,
+      "category": "contour",
+      "title": "Контуринг",
+      "shade": "03 Мягкий контсуринг",
+      "desc": "Для мягкого контуринга.",
+      "photos": [
+        "images/contour_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          11900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bm02",
+      "sku": "bm02",
+      "crm": 53,
+      "category": "blush",
+      "title": "Румяна мини версия 4.5 гр",
+      "shade": "02 Тёплый нюд",
+      "desc": "Компактная версия румян",
+      "photos": [
+        "images/blush_2.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3700,
+          6900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bm03",
+      "sku": "bm03",
+      "crm": 57,
+      "category": "blush",
+      "title": "Румяна мини версия 4.5 гр",
+      "shade": "03 Сливовый",
+      "desc": "Компактная версия румян",
+      "photos": [
+        "images/blush_3.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3700,
+          6900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bm04",
+      "sku": "bm04",
+      "crm": 61,
+      "category": "blush",
+      "title": "Румяна мини версия 4.5 гр",
+      "shade": "04 Ягодный красный",
+      "desc": "Компактная версия румян",
+      "photos": [
+        "images/blush_4.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3700,
+          6900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bm05",
+      "sku": "bm05",
+      "crm": 65,
+      "category": "blush",
+      "title": "Румяна мини версия 4.5 гр",
+      "shade": "05 Кораловый",
+      "desc": "Компактная версия румян",
+      "photos": [
+        "images/blush_5.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3700,
+          6900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bm06",
+      "sku": "bm06",
+      "crm": 69,
+      "category": "blush",
+      "title": "Румяна мини версия 4.5 гр",
+      "shade": "06 Розовый",
+      "desc": "Компактная версия румян",
+      "photos": [
+        "images/blush_6.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3700,
+          6900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "b01",
+      "sku": "b01",
+      "crm": 73,
+      "category": "blush",
+      "title": "Румяна в стике 7.5 гр",
+      "shade": "01 Пудровый розовый",
+      "desc": "Пудровый розовый",
+      "photos": [
+        "images/Blush_Stick_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          9900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "b03",
+      "sku": "b03",
+      "crm": 81,
+      "category": "blush",
+      "title": "Румяна в стике 7.5 гр",
+      "shade": "03 Сливовый",
+      "desc": "Сливовый",
+      "photos": [
+        "images/Blush_Stick_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          9900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "b04",
+      "sku": "b04",
+      "crm": 85,
+      "category": "blush",
+      "title": "Румяна в стике 7.5 гр",
+      "shade": "04 Ягодный красный",
+      "desc": "Ягодный красный",
+      "photos": [
+        "images/Blush_Stick_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          9900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "b05",
+      "sku": "b05",
+      "crm": 89,
+      "category": "blush",
+      "title": "Румяна в стике 7.5 гр",
+      "shade": "05 Кораловый",
+      "desc": "Кораловый",
+      "photos": [
+        "images/Blush_Stick_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          9900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "b06",
+      "sku": "b06",
+      "crm": 93,
+      "category": "blush",
+      "title": "Румяна в стике 7.5 гр",
+      "shade": "06 Розовый",
+      "desc": "Розовый",
+      "photos": [
+        "images/Blush_Stick_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6600,
+          9900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "g02",
+      "sku": "g02",
+      "crm": 101,
+      "category": "gloss",
+      "title": "Блеск для губ 4,5 гр",
+      "shade": "02 Персиково-розовый",
+      "desc": "Нежный персиково-розовый оттенок.",
+      "photos": [
+        "images/gloss02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3750,
+          7200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "g03",
+      "sku": "g03",
+      "crm": 105,
+      "category": "gloss",
+      "title": "Блеск для губ 4,5 гр",
+      "shade": "03 Карамельный нюд",
+      "desc": "Тёплый карамельный нюд.",
+      "photos": [
+        "images/gloss03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3750,
+          7200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "g04",
+      "sku": "g04",
+      "crm": 109,
+      "category": "gloss",
+      "title": "Блеск для губ 4,5 гр",
+      "shade": "04 Вишнёвый",
+      "desc": "Сочный и выразительный вишнёвый оттенок.",
+      "photos": [
+        "images/gloss04.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3750,
+          7200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "g05",
+      "sku": "g05",
+      "crm": 113,
+      "category": "gloss",
+      "title": "Сет из мини-блесков (4 шт.)",
+      "shade": "Сет из мини-блесков (4 шт.)",
+      "desc": "Glossy Gems — сет из 4 мини-блесков.",
+      "photos": [
+        "images/gloss05.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          7900,
+          14900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "l02",
+      "sku": "l02",
+      "crm": 121,
+      "category": "lipliner",
+      "title": "Карандаш для губ 0,4гр",
+      "shade": "02 Тёплый кофейный",
+      "desc": "Тёплый кофейный оттенок.",
+      "photos": [
+        "images/lipliner_02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1600,
+          2850
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "l03",
+      "sku": "l03",
+      "crm": 125,
+      "category": "lipliner",
+      "title": "Карандаш для губ 0,4гр",
+      "shade": "03 Орехово-коричневый",
+      "desc": "Классический ореховый нюд.",
+      "photos": [
+        "images/lipliner_03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1600,
+          2850
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "l04",
+      "sku": "l04",
+      "crm": 129,
+      "category": "lipliner",
+      "title": "Карандаш для губ 0,4гр",
+      "shade": "04 Пряный тёплый",
+      "desc": "Пряный оттенок с красноватым подтоном.",
+      "photos": [
+        "images/lipliner_04.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1600,
+          2850
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "l05",
+      "sku": "l05",
+      "crm": 133,
+      "category": "lipliner",
+      "title": "Карандаш для губ 0,4гр",
+      "shade": "05 Нежный нюд",
+      "desc": "Нюд с розовым подтоном.",
+      "photos": [
+        "images/lipliner_05.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1600,
+          2850
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "l06",
+      "sku": "l06",
+      "crm": 137,
+      "category": "lipliner",
+      "title": "Карандаш для губ 0,4гр",
+      "shade": "06 Насыщенный нюд",
+      "desc": "Тёплый насыщенный нюд.",
+      "photos": [
+        "images/lipliner_06.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1600,
+          2850
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "l07",
+      "sku": "l07",
+      "crm": 147,
+      "category": "lipliner",
+      "title": "Карандаш для губ 0,4гр",
+      "shade": "07 Персиково-розовый",
+      "desc": "Самый светлый оттенок.",
+      "photos": [
+        "images/lipliner_07.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1600,
+          2850
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "s02",
+      "sku": "s02",
+      "crm": 149,
+      "category": "sparkle",
+      "title": "Спарклы для век 1,5 гр",
+      "shade": "02",
+      "desc": "Тёплое золотистое мерцание.",
+      "photos": [
+        "images/sparkle_02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          6500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "s03",
+      "sku": "s03",
+      "crm": 153,
+      "category": "sparkle",
+      "title": "Спарклы для век 1,5 гр",
+      "shade": "03",
+      "desc": "Песочно-бронзовый оттенок.",
+      "photos": [
+        "images/sparkle_03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          6500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "s04",
+      "sku": "s04",
+      "crm": 157,
+      "category": "sparkle",
+      "title": "Спарклы для век 1,5 гр",
+      "shade": "04",
+      "desc": "Розово-персиковое сияние.",
+      "photos": [
+        "images/sparkle_04.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          6500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "s05",
+      "sku": "s05",
+      "crm": 161,
+      "category": "sparkle",
+      "title": "Спарклы для век 1,5 гр",
+      "shade": "05",
+      "desc": "Тёплый персиковый оттенок.",
+      "photos": [
+        "images/sparkle_05.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          6500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "s06",
+      "sku": "s06",
+      "crm": 165,
+      "category": "sparkle",
+      "title": "Спарклы для век 1,5 гр",
+      "shade": "06",
+      "desc": "Янтарное сияние.",
+      "photos": [
+        "images/sparkle_06.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          6500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "c01",
+      "sku": "c01",
+      "crm": 169,
+      "category": "concealer",
+      "title": "Консилер 4.6 мл",
+      "shade": "01",
+      "desc": "Светлый оттенок с молочным подтоном.",
+      "photos": [
+        "images/concealer-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          5200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "c02",
+      "sku": "c02",
+      "crm": 173,
+      "category": "concealer",
+      "title": "Консилер 4.6 мл",
+      "shade": "02",
+      "desc": "Нейтральный светло-бежевый оттенок.",
+      "photos": [
+        "images/concealer-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          5200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "c03",
+      "sku": "c03",
+      "crm": 177,
+      "category": "concealer",
+      "title": "Консилер 4.6 мл",
+      "shade": "03",
+      "desc": "Натуральный бежевый оттенок.",
+      "photos": [
+        "images/concealer-03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2700,
+          5200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "p02",
+      "sku": "p02",
+      "crm": 185,
+      "category": "powder",
+      "title": "Минеральная пудра 10 гр",
+      "shade": "02",
+      "desc": "Более тёмный оттенок.",
+      "photos": [
+        "images/powder-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          4000,
+          7800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "br01",
+      "sku": "br01",
+      "crm": 189,
+      "category": "browpencil",
+      "title": "Карандаш для бровей 4гр",
+      "shade": "01",
+      "desc": "Графитовый оттенок.",
+      "photos": [
+        "images/browpencil-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2000,
+          3500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "br02",
+      "sku": "br02",
+      "crm": 193,
+      "category": "browpencil",
+      "title": "Карандаш для бровей 4гр",
+      "shade": "02",
+      "desc": "Тёмно-коричневый оттенок.",
+      "photos": [
+        "images/browpencil-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2000,
+          3500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "br03",
+      "sku": "br03",
+      "crm": 197,
+      "category": "browpencil",
+      "title": "Карандаш для бровей 4гр",
+      "shade": "03",
+      "desc": "Светло-коричневый оттенок.",
+      "photos": [
+        "images/browpencil-03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2000,
+          3500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "br04",
+      "sku": "br04",
+      "crm": 201,
+      "category": "browpencil",
+      "title": "Кисточка для геля со шпателем",
+      "shade": "04",
+      "desc": "Удобный инструмент для укладки.",
+      "photos": [
+        "images/browpencil-04.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          900,
+          1800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "pf01",
+      "sku": "pf01",
+      "crm": 205,
+      "category": "puff",
+      "title": "Пуховки",
+      "shade": "Пуховки",
+      "desc": "Мягкая, бархатистая текстура.",
+      "photos": [
+        "images/puff_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1100,
+          2200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "pf02",
+      "sku": "pf02",
+      "crm": 209,
+      "category": "puff",
+      "title": "Бьюти блендер",
+      "shade": "Бьюти блендер",
+      "desc": "Гипоаллергенный бьюти-блендер.",
+      "photos": [
+        "images/puff_2.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          1100,
+          2200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "gw01",
+      "sku": "gw01",
+      "crm": 213,
+      "category": "browgel",
+      "title": "Гель воск для бровей 50 мл",
+      "shade": "01",
+      "desc": "Фиксирует волоски на 24 часа.",
+      "photos": [
+        "images/browgel-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3600,
+          6750
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "gw02",
+      "sku": "gw02",
+      "crm": 217,
+      "category": "browgel",
+      "title": "Гель воск для бровей 15 мл",
+      "shade": "02",
+      "desc": "Фиксирует и укладывает волоски.",
+      "photos": [
+        "images/browgel-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2150,
+          4600
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "gw03",
+      "sku": "gw03",
+      "crm": 221,
+      "category": "browgel",
+      "title": "Гель воск для бровей travel",
+      "shade": "03",
+      "desc": "Надежная фиксация.",
+      "photos": [
+        "images/browgel-03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2400,
+          4200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bb01",
+      "sku": "bb01",
+      "crm": 225,
+      "category": "bbcream",
+      "title": "BB крем 50 мл",
+      "shade": "01",
+      "desc": "Светлый оттенок.",
+      "photos": [
+        "images/bbcrem.webp"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          7800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bb02",
+      "sku": "bb02",
+      "crm": 229,
+      "category": "bbcream",
+      "title": "BB крем 50 мл",
+      "shade": "02",
+      "desc": "Более тёмный оттенок.",
+      "photos": [
+        "images/bbcrem.webp"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          7800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "el01",
+      "sku": "el01",
+      "crm": 233,
+      "category": "eyeliner",
+      "title": "Подводка",
+      "shade": "01",
+      "desc": "Лайнер для глаз с тонкой кисточкой.",
+      "photos": [
+        "images/eyeliner_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          2000,
+          4200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "esh01",
+      "sku": "esh01",
+      "crm": 237,
+      "category": "eyeshadow",
+      "title": "Тени для век 1.5 гр",
+      "shade": "01",
+      "desc": "Тёплые оттенки",
+      "photos": [
+        "images/eyeshadow-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          4500,
+          8400
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "esh02",
+      "sku": "esh02",
+      "crm": 241,
+      "category": "eyeshadow",
+      "title": "Тени для век 1.5 гр",
+      "shade": "02",
+      "desc": "Холодные оттенки",
+      "photos": [
+        "images/eyeshadow-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          4500,
+          8400
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "esh03",
+      "sku": "esh03",
+      "crm": 245,
+      "category": "eyeshadow",
+      "title": "Тени для век 1.5 гр",
+      "shade": "03",
+      "desc": "Яркие оттенки",
+      "photos": [
+        "images/eyeshadow-03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          4500,
+          8400
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "fix",
+      "sku": "fix",
+      "crm": 249,
+      "category": "fixer",
+      "title": "Фиксатор макияжа 100 мл",
+      "shade": "01",
+      "desc": "Финальный штрих до 24 часов.",
+      "photos": [
+        "images/fix_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          4000,
+          7500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "tone-mailing",
+      "sku": "tone-mailing",
+      "crm": 281,
+      "category": "sets",
+      "title": "Тон рассылка",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/tone-mailing.jpg"
+      ],
+      "status": "Доступен",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          18000,
+          null
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-253",
+      "sku": "bitrix-253",
+      "crm": 253,
+      "category": "contour",
+      "title": "Контур-карандаш 01",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/contour-pencil-01.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3200,
+          5800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-257",
+      "sku": "bitrix-257",
+      "crm": 257,
+      "category": "contour",
+      "title": "Контур-карандаш 02",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/contour-pencil-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3200,
+          5800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-261",
+      "sku": "bitrix-261",
+      "crm": 261,
+      "category": "contour",
+      "title": "Контур-карандаш 03",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/contour-pencil-03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3200,
+          5800
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-269",
+      "sku": "bitrix-269",
+      "crm": 269,
+      "category": "foundation",
+      "title": "Тональный крем Hydra Skin SPF 36 02",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/hydra-skin-02.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6000,
+          10500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-273",
+      "sku": "bitrix-273",
+      "crm": 273,
+      "category": "foundation",
+      "title": "Тональный крем Hydra Skin SPF 36 03",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/hydra-skin-03.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          6000,
+          10500
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-289",
+      "sku": "bitrix-289",
+      "crm": 289,
+      "category": "sets",
+      "title": "АДВЕНТ КВАДРАТНЫЙ",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/square_advent.jpg"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          null
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-285",
+      "sku": "bitrix-285",
+      "crm": 285,
+      "category": "sets",
+      "title": "ЗВЕДОЧКА АДВЕНТ",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/star_advent.jpg"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          null
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-293",
+      "sku": "bitrix-293",
+      "crm": 293,
+      "category": "primer",
+      "title": "ПРАЙМЕР",
+      "shade": "",
+      "desc": "",
+      "photos": [],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          null
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-277",
+      "sku": "bitrix-277",
+      "crm": 277,
+      "category": "concealer",
+      "title": "Консилер 4.6 мл (00)",
+      "shade": "",
+      "desc": "",
+      "photos": [],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3200,
+          5200
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-297",
+      "sku": "bitrix-297",
+      "crm": 297,
+      "category": "sets",
+      "title": "Новогодняя конфетка",
+      "shade": "",
+      "desc": "В наборе блеск и карандаш для губ. Оттенки блеска и карандаша выбираются случайным образом.",
+      "photos": [
+        "images/newyear_konfetka.jpg"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          8900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-301",
+      "sku": "bitrix-301",
+      "crm": 301,
+      "category": "sets",
+      "title": "Новогодний домик",
+      "shade": "",
+      "desc": "В наборе пудра и пуховка. Оттенок пудры и цвет пуховки выбираются случайным образом.",
+      "photos": [
+        "images/newyear_home.jpg"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          8900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-305",
+      "sku": "bitrix-305",
+      "crm": 305,
+      "category": "sets",
+      "title": "Адвент Большой",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/big_advent.jpg"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          145000
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bitrix-321",
+      "sku": "bitrix-321",
+      "crm": 321,
+      "category": "concealer",
+      "title": "Большой консилер",
+      "shade": "",
+      "desc": "",
+      "photos": [
+        "images/large-concealer.jpg"
+      ],
+      "status": "Нет в наличии",
+      "hidden": true,
+      "prices": {
+        "KZT": [
+          null,
+          null
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    },
+    {
+      "id": "bm01",
+      "sku": "bm01",
+      "crm": 49,
+      "category": "blush",
+      "title": "Румяна мини версия 4.5 гр",
+      "shade": "01 Пудровый розовый",
+      "desc": "Компактная версия румян",
+      "photos": [
+        "images/blush_1.webp"
+      ],
+      "status": "Доступен",
+      "hidden": false,
+      "prices": {
+        "KZT": [
+          3700,
+          6900
+        ],
+        "USD": [],
+        "RUB": []
+      }
+    }
+  ]
+}
