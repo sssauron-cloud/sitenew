@@ -49,8 +49,19 @@ function card(p){
   input.oninput=()=>{if(input.value===''){set(0);input.value=''}else if(/^\d{1,6}$/.test(input.value))set(+input.value);else input.value=cart[p.id]||0}
   input.onfocus=()=>input.select();input.onblur=()=>input.value=cart[p.id]||0
   el.querySelectorAll('.step button').forEach((b,j)=>b.onclick=()=>set((cart[p.id]||0)+(j?1:-1)))
-  for(let k of ['small','big'])if(p[k]){
-   let b=document.createElement('button');b.className='box';b.textContent='+ '+(k==='small'?'Малая':'Большая')+' коробка · '+p[k];b.onclick=()=>set((cart[p.id]||0)+p[k]);el.append(b)
+  if(p.small||p.big){
+   const packs=document.createElement('div')
+   packs.className='pack-buttons'
+   for(const k of ['small','big'])if(p[k]){
+    const b=document.createElement('button'),label=k==='small'?'малая':'большая'
+    b.className='pack-add'
+    b.setAttribute('aria-label','Добавить коробку ('+label+') · '+p[k]+' шт.')
+    b.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20"><path fill="#e5c59f" d="M1 5 10 1l9 4-9 5z"/><path fill="#c99d78" d="M1 5l9 5v9l-9-5z"/><path fill="#aa7f60" d="M19 5l-9 5v9l9-5z"/><path fill="#fff1dc" d="M5 3l2-1 9 5-2 1z"/></svg>'
+    b.append('+ '+label+' · '+p[k]+' шт')
+    b.onclick=()=>set((cart[p.id]||0)+p[k])
+    packs.append(b)
+   }
+   el.append(packs)
   }
   if(p.small||p.big||p.dim)el.insertAdjacentHTML('beforeend','<details><summary>Упаковка</summary>'+esc([p.dim,p.small&&('Малая · '+p.small+' шт. '+(p.smallDim||'')),p.big&&('Большая · '+p.big+' шт. '+(p.bigDim||''))].filter(Boolean).join(' / '))+'</details>')
  }
@@ -95,7 +106,7 @@ $('#png').onclick=async()=>{
  const button=$('#png')
  button.disabled=true
  try{
-  const canvas=await orderImage(a,c)
+  const canvas=await orderImage(a,c,$("#logo"))
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
   if(!blob)throw Error()
   const link=document.createElement('a')

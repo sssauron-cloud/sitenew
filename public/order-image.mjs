@@ -1,9 +1,9 @@
 ﻿import {money} from './math.mjs'
 
-export async function orderImage(order,currency){
+export async function orderImage(order,currency,logo){
  const canvas=document.createElement('canvas')
  const ctx=canvas.getContext('2d')
- const ink='#302027',wine='#500f29',muted='#806c73'
+ const ink='#3d3132',blush='#f8edeb',muted='#756965'
  const nameFont='600 32px "Segoe UI", Arial',shadeFont='27px "Segoe UI", Arial'
  const price=value=>money(value,currency)
  function wrap(text,font){
@@ -42,16 +42,22 @@ export async function orderImage(order,currency){
  }
  const font=(size,weight=600)=>weight+' '+size+'px "Segoe UI", Arial'
  const date=new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'})
- box(0,0,1080,height,'#fcf8f5')
- box(0,0,1080,180,wine)
- text('Sen Sulu',60,67,font(51,800),'#f7d99c')
- text('Заказ партнёра',60,120,font(29,400),'#f9e8e0')
- text(date,1020,72,font(29),'#f8e3d4','right')
+ box(0,0,1080,height,'#fdfaf7')
+ box(0,0,1080,180,blush)
+ try{
+  await logo.decode()
+  const ratio=Math.min(198/logo.naturalWidth,92/logo.naturalHeight)
+  const w=logo.naturalWidth*ratio,h=logo.naturalHeight*ratio
+  ctx.drawImage(logo,60+(198-w)/2,90-h/2,w,h)
+ }catch{text('Sen Sulu',60,90,'45px Georgia')}
+ box(298,55,2,70,'#dac6be')
+ text('Заказ партнёра',340,90,'44px Georgia',ink)
+ text(date,1020,90,font(28,400),muted,'right')
  const label=font(26,700)
  text('Товар',60,233,label,muted)
  text('Шт.',736,233,label,muted,'right')
  text('Сумма',1020,233,label,muted,'right')
- box(60,265,960,2,'#e3d9d6')
+ box(60,265,960,2,'#e9dfdb')
  let y=268
  for(const row of rows){
   let top=y+38
@@ -61,12 +67,13 @@ export async function orderImage(order,currency){
   text(price(row.cost),1020,y+38,font(32,700),ink,'right',257)
   y+=row.height
  }
- box(60,end,960,2,'#e3d9d6')
+ box(60,end,960,2,'#e9dfdb')
  const bold=font(34,800)
- text('Итого',60,end+48,bold,wine)
- text(order.count,736,end+48,bold,wine,'right',120)
- text(price(order.total),1020,end+48,bold,wine,'right',257)
- text('К оплате',60,end+142,font(31),muted)
- text(price(order.total),58,end+206,font(76,800),wine,'left',952)
+ text('Итого',60,end+48,bold,ink)
+ text(order.count,736,end+48,bold,ink,'right',120)
+ text(price(order.total),1020,end+48,bold,ink,'right',257)
+ box(0,end+100,1080,186,blush)
+ text('К оплате',60,end+148,font(29),muted)
+ text(price(order.total),58,end+206,font(68,600),ink,'left',952)
  return canvas
 }
