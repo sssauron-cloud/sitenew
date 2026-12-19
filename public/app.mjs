@@ -1,6 +1,7 @@
 import {calculate,money,summary,available} from './math.mjs'
+import {partner,examples} from './partner.mjs'
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const preview=location.search==='?preview',key=preview?'previewCart':'senCart',saved=JSON.parse(localStorage.getItem(key)||'{}')
+const demo=location.search==='?demo',preview=location.search==='?preview',key=demo?'demoCart':preview?'previewCart':'senCart',saved=JSON.parse(localStorage.getItem(key)||'{}')
 let d=await (await fetch(preview?'/api/preview':'/api/catalog')).json(),cart=saved.cart||{},c=d.currencies.includes(saved.c)?saved.c:d.currency,cat='',a,uid=saved.uid||crypto.randomUUID(),changed=saved.version&&saved.version!==d.version
 const m=n=>money(n,c),popup=$('#popup'),order=$('#order'),form=$('form'),aside=$('aside'),grid=$('#grid')
 function modal(content){
@@ -9,6 +10,7 @@ function modal(content){
  popup.showModal()
 }
 function setup(){
+ if(demo)examples(d)
  document.body.style.setProperty('--accent',d.accent)
  $('#logo').src=d.logo
  $('.poster').style.backgroundImage='url("'+d.banner+'")'
@@ -68,6 +70,7 @@ $('#currency').onclick=e=>{if(e.target.tagName==='BUTTON'){c=e.target.textConten
 function total(){
  localStorage.setItem(key,JSON.stringify({cart,c,uid,version:d.version}))
  try{a=calculate(d,cart,c)}catch(e){a=null;aside.innerHTML='<div class="warning">'+esc(e.message)+'</div>';return}
+ partner(d,a,c,esc,demo)
  document.querySelectorAll('article').forEach(el=>{
   let l=a.lines.find(x=>x.p.id===el.dataset.id)
   el.classList.toggle('selected',!!cart[el.dataset.id])
@@ -87,16 +90,26 @@ $('.close').onclick=()=>order.close()
 const person=()=>Object.fromEntries(new FormData(form)),message=()=>summary(d,a,c,person())
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());$('#status').textContent='Заказ скопирован'}catch{$('#review').textContent=message();$('#status').textContent='Выделите и скопируйте текст вручную'}}
 $('#wa').onclick=()=>{if(d.manager)window.open('https://wa.me/'+d.manager.replace(/\D/g,'')+'?text='+encodeURIComponent(message()),'_blank','noopener');else $('#status').textContent='Менеджер не задан'}
-$('#png').onclick=()=>{
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),lines=[]
- ctx.font='26px Arial'
- for(let s of message().split('\n')){let line='';for(let ch of s){if(ctx.measureText(line+ch).width>980){lines.push(line);line=''}line+=ch}lines.push(line)}
- canvas.width=1080;canvas.height=200+lines.length*39;ctx.fillStyle='#fcf5f3';ctx.fillRect(0,0,1080,canvas.height);ctx.drawImage($('#logo'),48,30,203,80);ctx.fillStyle='#34272a';ctx.font='26px Arial';lines.forEach((s,i)=>ctx.fillText(s,48,160+i*39))
- const link=document.createElement('a');link.download='Sen-Sulu.png';link.href=canvas.toDataURL();link.click()
+import {orderImage} from './order-image.mjs'
+$('#png').onclick=async()=>{
+ const button=$('#png')
+ button.disabled=true
+ try{
+  const canvas=await orderImage(a,c)
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+  if(!blob)throw Error()
+  const link=document.createElement('a')
+  link.download='Sen-Sulu.png'
+  link.href=URL.createObjectURL(blob)
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+  $('#status').textContent='PNG готов к сохранению'
+ }catch{$('#status').textContent='Не удалось создать PNG. Попробуйте ещё раз.'}
+ finally{button.disabled=false}
 }
 form.oninput=()=>uid=crypto.randomUUID()
 form.onsubmit=async e=>{
- e.preventDefault();if(preview)return
+ e.preventDefault();if(preview||demo)return
  const b=form.querySelector('button');b.disabled=true
  try{
  let r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,cart,c,person:person(),version:d.version})})
@@ -106,9 +119,13 @@ form.onsubmit=async e=>{
  }catch{$('#status').textContent='Нет связи. Повторите отправку.'}finally{b.disabled=false}
 }
 async function refresh(){
- if(preview||order.open)return
+ if(preview||demo||order.open)return
  const next=await (await fetch('/api/catalog')).json()
  if(next.version!==d.version){d=next;cat='';changed=true;uid=crypto.randomUUID();if(!d.currencies.includes(c))c=d.currency;setup()}
 }
 document.addEventListener('pointerdown',e=>{if(aside.classList.contains('open')&&!aside.contains(e.target)&&!order.open){aside.classList.remove('open');total()}})
+if(demo){
+ form.hidden=true;form.style.display='none';$('.exports').style.display='none'
+ d.button='Проверить пример'
+}
 setup();setInterval(()=>refresh().catch(()=>{}),30000)

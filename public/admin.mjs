@@ -116,7 +116,10 @@ function rules(){
  field(b,d,'strict','Запретить заявки ниже минимума','checkbox')
  let f=fields(block('Тестеры'));num(f,d,'tester','От скольких штук (0 отключает)');field(f,d,'repeat','За каждые N','checkbox');field(f,d,'group','Группировать по названию','checkbox')
  button('+ Пакет поддержки',()=>{d.levels.push({name:'Пакет'});draw()},editor)
- for(let l of d.levels){let f=fields(block('Условия пакета'));field(f,l,'name','Название');field(f,l,'bonus','Бонусы');for(let c of codes)num(f,l,c,c);field(f,l,'hidden','Отключить','checkbox');move(f,d.levels,l)}
+ for(let l of d.levels){let f=fields(block('Условия пакета'));field(f,l,'name','Название');field(f,l,'bonus','Бонусы по одному в строке','textarea');for(let c of codes)num(f,l,c,c);field(f,l,'hidden','Отключить','checkbox');move(f,d.levels,l)}
+ d.specials??=[]
+ button('+ Бонус за крупный заказ',()=>{d.specials.push({name:'Новый бонус'});draw()},editor)
+ for(let l of d.specials){let f=fields(block('Крупный заказ · дополнительный бонус'));field(f,l,'name','Название');field(f,l,'bonus','Условия','textarea');for(let c of codes)num(f,l,c,c);field(f,l,'hidden','Отключить','checkbox');move(f,d.specials,l)}
 }
 function formulas(){
  const b=block('Расчёт по порядку')

@@ -7,3 +7,44 @@ dialog{margin:auto;width:min(94%,650px);color:inherit;padding:32px;max-height:90
 @media(max-width:1150px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{gap:17px}.poster{width:46%}#intro{max-width:50%}}
 @media(max-width:900px){.layout{display:block}aside{position:fixed;z-index:3;inset:auto 0 0;border-radius:20px 20px 0 0;padding:16px 5% calc(16px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #512a3210;max-height:75dvh}.mobile{display:flex;width:100%}aside:not(.open) .inside,.brand{display:none}.inside{padding-top:16px}#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bar{height:68px}#bag{margin-left:4px}}
 @media(max-width:680px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#logo{width:84px}#bag span{display:none}#bag{gap:4px}#currency button{padding:6px 9px;font-size:11px}#hero{margin:14px 0 22px;border-radius:16px}.copy{padding:21px 15px}h1{font-size:35px;max-width:60%;letter-spacing:-1px}#intro{font-size:12px;margin:8px 0 13px;max-width:55%}.poster{width:51%;background-position:55% center}#conditions{font-size:11px;padding:7px 10px}#conditions span{margin-left:3px}.toolbar{display:block}.search{width:100%;margin-top:13px}h2{font-size:30px}.rail{margin:12px 0}.rail button{padding:8px 12px}article{padding:10px;border-radius:13px}.photo{height:145px}.meta{font-size:9px;letter-spacing:0;gap:4px}h3{font-size:14px}article .muted,small{font-size:12px}.price b{font-size:17px}.price small{width:100%}.photo button{width:25px;height:25px}.step{margin-top:7px}.step button{height:35px}form{grid-template-columns:1fr}dialog{padding:22px 15px}.exports button{padding:9px}.extra{font-size:11px}}
+
+#purchase:not(:empty){font-weight:600;color:#722b41;margin:-7px 0 17px}
+#partner{margin:-12px 0 30px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+#partner>*{min-width:0}
+.packing,.benefits,.specials section{border-radius:18px;padding:24px;border:1px solid var(--line);background:white}
+.packing,.example,#partner:has(.tiers) .benefits,#partner:has(.specials b) .specials{grid-column:1/-1}
+.packing,.cartons,.tiers h3,.example{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.packing{padding:14px 3%;background:linear-gradient(115deg,#fff,#faf0eb)}
+.packing h3,.specials h3,#partner h2{font:normal 28px/1.15 Georgia,serif;letter-spacing:-.5px}
+#partner p{margin-top:8px;max-width:660px;white-space:pre-line}
+.cartons{align-items:flex-end;gap:32px}
+.cartons figure{text-align:center;margin:0;width:145px;font-weight:600}
+.cartons svg{width:86px;height:auto;stroke:none;display:block;margin:0 auto 4px}
+.cartons .large{width:122px}
+.specials,.tiers{display:flex;gap:14px;overflow:auto}
+.specials section{flex:1;background:linear-gradient(120deg,#582537,#823855);color:white;border:none}
+.specials p{color:#f6e2dd}
+.specials b{display:block;color:#ffdca9;font-size:22px;margin-bottom:8px}
+#partner .row{flex-wrap:wrap;color:#722b41}
+.tiers{margin-top:18px;scroll-snap-type:x mandatory}
+.tiers section{flex:1 0 230px;padding:21px;border-radius:15px;border:1px solid #eededa;scroll-snap-align:start}
+.tiers h3{justify-content:start;gap:12px;font-size:20px}
+.tiers h3 b{background:#f7e6e1;color:#823855;border-radius:50%;width:35px;line-height:35px;text-align:center}
+.tiers .current{background:#fbefeb;border-color:#ae6576}
+.tiers .current b,.tiers .current strong{color:white;background:#823855}
+#partner strong{display:inline-block;background:#f8eeea;color:#76324b;padding:5px 12px;border-radius:20px;margin:12px 0 6px}
+.tiers section div{margin-top:7px}
+.example{background:#fff3cf;padding:12px 18px;border-radius:12px;flex-wrap:wrap}
+.example a{color:#61263b}
+@media(max-width:820px){
+ #partner{grid-template-columns:1fr;gap:12px;margin-top:-6px}
+ .packing,.specials{flex-direction:column}
+ .packing,.benefits,.specials section{padding:17px}
+ .cartons{gap:6px;width:100%;justify-content:space-evenly}
+ .cartons figure{width:48%;font-size:13px}
+ .cartons .large{width:100px}
+ .cartons svg{width:72px}
+ .packing h3,.specials h3,#partner h2{font-size:24px}
+ #purchase{font-size:12px;max-width:54%}
+ #partner .remaining strong{margin:0}
+}

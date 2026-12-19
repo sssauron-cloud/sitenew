@@ -1,4 +1,4 @@
-export function expr(source,vars){
+﻿export function expr(source,vars){
  const t=source.replace(/\s+/g,'').match(/\d+(?:\.\d+)?|[a-z]+|>=|<=|==|!=|./g)||[]
  if(!t.length||t.length>150)throw Error('Проверьте длину формулы')
  let i=0
@@ -54,10 +54,12 @@ export function calculate(d,cart,c){
  for(let key of ['discount','total','revenue','profit'])vars[key]=count?expr(f[key],vars):0
  if(count&&(vars.total<=0||vars.discount<0||vars.revenue<0))throw Error('Недопустимый итог')
  const levels=d.levels.filter(l=>!l.hidden&&l[c]!=null).sort((a,b)=>a[c]-b[c])
- return {...vars,lines,bad,level:levels.filter(l=>l[c]<=vars.total).at(-1),next:levels.find(l=>l[c]>vars.total)}
+ const extras=(d.specials||[]).filter(l=>!l.hidden&&l[c]!=null&&count&&vars.total>=l[c])
+ return {...vars,lines,bad,extras,level:levels.filter(l=>l[c]<=vars.total).at(-1),next:levels.find(l=>l[c]>vars.total)}
 }
 export function money(n,c){return n.toLocaleString('ru-RU',{minimumFractionDigits:c==='USD'?2:0,maximumFractionDigits:2})+' '+({KZT:'₸',USD:'$',RUB:'₽'})[c]}
 export function summary(d,a,c,person){
  const m=n=>money(n,c)
- return [d.message+' · '+c,...Object.values(person).filter(Boolean),'',...a.lines.map(({p,q,w,cost,pack})=>[p.sku,p.title,p.shade].join(' ')+'\n'+q+' × '+m(w)+' = '+m(cost)+' · '+pack),'','К оплате '+m(a.total)+' · '+c,'Выручка по РРЦ '+m(a.revenue),'Валовая прибыль '+m(a.profit),'Поддержка '+(a.level?.name||'—')+' '+(a.level?.bonus||''),'Тестеры '+a.testers].join('\n')
+ return [d.message+' · '+c,...Object.values(person).filter(Boolean),'',...a.lines.map(({p,q,w,cost,pack})=>[p.sku,p.title,p.shade].join(' ')+'\n'+q+' × '+m(w)+' = '+m(cost)+' · '+pack),'','К оплате '+m(a.total)+' · '+c,'Выручка по РРЦ '+m(a.revenue),'Валовая прибыль '+m(a.profit),'Поддержка '+(a.level?.name||'—')+' '+(a.level?.bonus||''),...(a.extras||[]).map(l=>l.name+' · '+(l.bonus||'')),'Тестеры '+a.testers].join('\n')
 }
+

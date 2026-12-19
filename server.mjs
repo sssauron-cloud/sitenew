@@ -1,4 +1,4 @@
-import http from 'node:http'
+﻿import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import {DatabaseSync} from 'node:sqlite'
@@ -79,7 +79,7 @@ http.createServer(async(req,r)=>{
  const a=calculate(live,cart,c),k=calculate(live,cart,'KZT')
  if(!a.count||a.bad.length||k.bad.length||live.strict&&a.total<live.minimum[c])throw Error('Проверьте товары, минимум и наличие цен в KZT')
  const prior=get('order:'+uid)
- const o=prior||{uid,person:p,date:new Date(),attempts:0,total:+k.total.toFixed(2),text:summary(live,a,c,p)+'\n\nCRM · KZT\n'+summary(live,{...k,testers:a.testers,level:a.level},'KZT',{}),rows:k.lines.map(l=>({PRODUCT_ID:l.p.crm,PRODUCT_NAME:l.p.sku+' '+l.p.title+' '+l.p.shade,QUANTITY:l.q,PRICE:+(l.cost/l.q).toFixed(2)}))}
+ const o=prior||{uid,person:p,date:new Date(),attempts:0,total:+k.total.toFixed(2),text:summary(live,a,c,p)+'\n\nCRM · KZT\n'+summary(live,{...k,testers:a.testers,level:a.level,extras:a.extras},'KZT',{}),rows:k.lines.map(l=>({PRODUCT_ID:l.p.crm,PRODUCT_NAME:l.p.sku+' '+l.p.title+' '+l.p.shade,QUANTITY:l.q,PRICE:+(l.cost/l.q).toFixed(2)}))}
  return await send(o,res)
  }
  const sid=req.headers.cookie?.match(/(?:^|; )sid=([a-f0-9]+)/)?.[1]
@@ -111,3 +111,4 @@ http.createServer(async(req,r)=>{
  res({message:'Готово'})
  }catch(e){res({message:e.message},400)}
 }).listen(+process.env.PORT||3080,process.env.HOST||'127.0.0.1',()=>console.log('Sen Sulu http://127.0.0.1:3080'))
+
