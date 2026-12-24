@@ -27,7 +27,7 @@ function validate(d){
  }
  for(let c of d.currencies){
   let fake={...d.products[0],id:'example',hidden:false,status:'Доступен',category:'test',prices:{[c]:[2000,4000]}}
-  for(let q of [1,20,100])calculate({...d,products:[fake],categories:[{id:'test'}]},{example:q},c)
+  for(let q of [1,20,100])for(const kind of ['first','repeat'])calculate({...d,products:[fake],categories:[{id:'test'}]},{example:q},c,kind)
   for(let p of d.products)if(available(p,c))calculate(d,{[p.id]:1},c)
  }
 }
@@ -76,10 +76,10 @@ http.createServer(async(req,r)=>{
  p.phone=p.phone.replace(/[ ()-]/g,'')
  if(!/^\+?\d{10,15}$/.test(p.phone))throw Error('Введите телефон с кодом страны')
  p.phone='+'+p.phone.replace(/^\+/,'').replace(/^8(?=\d{10}$)/,'7')
- const a=calculate(live,cart,c),k=calculate(live,cart,'KZT')
- if(!a.count||a.bad.length||k.bad.length||live.strict&&a.total<live.minimum[c])throw Error('Проверьте товары, минимум и наличие цен в KZT')
+ const a=calculate(live,cart,c,b.kind),k=calculate(live,cart,'KZT',b.kind)
+ if(!a.count||a.bad.length||k.bad.length||live.strict&&a.total<a.rule.minimum)throw Error('Проверьте товары, минимум и наличие цен в KZT')
  const prior=get('order:'+uid)
- const o=prior||{uid,person:p,date:new Date(),attempts:0,total:+k.total.toFixed(2),text:summary(live,a,c,p)+'\n\nCRM · KZT\n'+summary(live,{...k,testers:a.testers,level:a.level,extras:a.extras},'KZT',{}),rows:k.lines.map(l=>({PRODUCT_ID:l.p.crm,PRODUCT_NAME:l.p.sku+' '+l.p.title+' '+l.p.shade,QUANTITY:l.q,PRICE:+(l.cost/l.q).toFixed(2)}))}
+ const o=prior||{uid,person:p,date:new Date(),attempts:0,total:+k.total.toFixed(2),text:summary(live,a,c,p)+'\n\nCRM · KZT\n'+summary(live,{...k,testers:a.testers,level:a.level,extras:a.extras},'KZT',{}),skus:k.lines.map(l=>l.p.sku),rows:k.lines.map(l=>({PRODUCT_ID:l.p.crm,PRODUCT_NAME:l.p.title+' '+l.p.shade,QUANTITY:l.q,PRICE:+(l.cost/l.q).toFixed(2)}))}
  return await send(o,res)
  }
  const sid=req.headers.cookie?.match(/(?:^|; )sid=([a-f0-9]+)/)?.[1]
@@ -91,7 +91,7 @@ http.createServer(async(req,r)=>{
  else if(url==='/api/test')await api('crm.dealcategory.list')
  else if(url==='/api/retry'){
  let o=get('order:'+b.uid);if(!o?.rows)throw Error('Нет заказа')
- for(let row of o.rows)if(!row.PRODUCT_ID)row.PRODUCT_ID=live.products.find(x=>row.PRODUCT_NAME.startsWith(x.sku+' '))?.crm
+ for(const [i,row] of o.rows.entries())if(!row.PRODUCT_ID)row.PRODUCT_ID=live.products.find(x=>o.skus?x.sku===o.skus[i]:row.PRODUCT_NAME.startsWith(x.sku+' '))?.crm
  return await send(o,res)
  }
  else if(url==='/api/upload'){

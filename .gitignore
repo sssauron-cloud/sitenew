@@ -9,3 +9,6 @@ check.*
 SenSulu-B2B.zip
 import.json
 init.cjs
+
+.catalog-work/
+

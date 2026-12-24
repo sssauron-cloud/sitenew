@@ -1,4 +1,4 @@
-﻿import {money} from './math.mjs'
+﻿import {money,receiptLines} from './math.mjs'
 
 export async function orderImage(order,currency,logo){
  const canvas=document.createElement('canvas')
@@ -21,10 +21,11 @@ export async function orderImage(order,currency,logo){
   if(line)lines.push(line)
   return lines
  }
- const rows=order.lines.map(({p,q,cost})=>{
-  const title=wrap(p.title,nameFont),shade=wrap(p.shade||'',shadeFont)
+ const rows=receiptLines(order).map(({p,q,cost,title:name,gift})=>{
+  const title=wrap(name,nameFont),shade=wrap(p.shade||'',shadeFont)
+
   const height=36+title.length*42+shade.length*36
-  return {title,shade,height,q,cost}
+  return {title,shade,height,q,cost,gift}
  })
  const end=268+rows.reduce((sum,r)=>sum+r.height,0)
  const height=end+286
@@ -60,6 +61,7 @@ export async function orderImage(order,currency,logo){
  box(60,265,960,2,'#e9dfdb')
  let y=268
  for(const row of rows){
+  if(row.gift)box(38,y,1004,row.height,'#f8eee9')
   let top=y+38
   for(const line of row.title){text(line,60,top,nameFont);top+=42}
   for(const line of row.shade){text(line,60,top,shadeFont,muted);top+=36}
@@ -69,11 +71,12 @@ export async function orderImage(order,currency,logo){
  }
  box(60,end,960,2,'#e9dfdb')
  const bold=font(34,800)
- text('Итого',60,end+48,bold,ink)
+ text('Оплачиваемые товары',60,end+48,bold,ink)
  text(order.count,736,end+48,bold,ink,'right',120)
  text(price(order.total),1020,end+48,bold,ink,'right',257)
  box(0,end+100,1080,186,blush)
  text('К оплате',60,end+148,font(29),muted)
+ if(order.testers)text('Тестеры · '+order.testers+' шт.',1020,end+148,font(27),muted,'right')
  text(price(order.total),58,end+206,font(68,600),ink,'left',952)
  return canvas
 }

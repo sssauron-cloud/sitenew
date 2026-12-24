@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {calculate,expr} from './public/math.mjs'
+import {calculate,expr,receiptLines,summary} from './public/math.mjs'
 import {sync,route} from './crm.mjs'
 const d=JSON.parse(fs.readFileSync('seed.json')),p=d.products[0]
 p.prices={KZT:[2000,4000],USD:[4.5,9],RUB:[390,790]}
 p.small=6;p.big=12
 d.levels=[{name:'A',KZT:40000},{name:'B',KZT:60000}];d.tester=20
-const calc=(q,c='KZT')=>calculate(d,{[p.id]:q},c)
+const calc=(q,c='KZT')=>calculate(d,{[p.id]:q},c,"first")
 for(let [c,expected] of Object.entries({KZT:[40000,80000,40000],USD:[90,180,90],RUB:[7800,15800,8000]})){
  const a=calc(20,c);assert.deepEqual([a.total,a.revenue,a.profit],expected)
- assert.equal(a.lines[0].pack,'1 бол. кор. + 1 мал. кор. + 2 шт.')
+ assert.equal(a.lines[0].pack,'1 кор. + 1 уп. + 2 шт.')
  for(let country of ['Казахстан','Россия']){
  const code=country==='Россия'?'cis':'kz',pipeline={category:code,stage:'NEW',owner:'1'}
  assert.equal(route(country),code)
@@ -26,9 +26,39 @@ for(let [c,expected] of Object.entries({KZT:[40000,80000,40000],USD:[90,180,90],
  }
 }
 assert.equal(calc(19).level,undefined);assert.equal(calc(20).level.name,'A');assert.equal(calc(21).next.name,'B');assert.equal(calc(30).next,undefined)
-assert.equal(calc(40).testers,1);d.repeat=true;assert.equal(calc(40).testers,2)
+assert.equal(calc(40).testers,0)
 assert.throws(()=>calc(-2));assert.throws(()=>calc(1.5))
 for(let s of ['total','process.exit()','1/0','q+',''])assert.throws(()=>expr(s,{q:1}))
 assert.equal(expr('if(q>=20,round(500*10%),0)',{q:20}),50)
 p.prices.USD=[];assert.deepEqual(calc(10,'USD').bad,[p.id])
 console.log('Calculations, packages, missing prices, formula restrictions, six mocked CRM routes passed')
+
+const live=JSON.parse(fs.readFileSync('seed.json'))
+for(const [q,expected] of [[1,0],[19,0],[20,1],[39,1],[40,2],[99,4],[100,5],[101,5]]){
+ const order=calculate(live,{g01:q},'KZT','repeat')
+ assert.equal(order.testers,expected)
+ assert.equal(order.total,3750*q)
+ assert.equal(order.rule.minimum,150000)
+}
+assert.equal(calculate(live,{g01:40,g02:19},'KZT','repeat').testers,2)
+const first=calculate(live,{g01:1,g02:79},'KZT','first')
+assert.equal(first.total,300000)
+assert.equal(first.testers,10)
+assert.equal(first.count,80)
+assert.equal(calculate(live,{g01:79},'KZT','first').testers,0)
+assert.equal(calculate(live,{g01:100},'KZT','first').testers,5)
+assert.deepEqual(receiptLines(first).filter(x=>x.gift).map(x=>[x.q,x.cost]),[[5,0],[5,0]])
+const message=summary(live,first,'KZT',{})
+assert.equal(message.match(/Тестер · /g).length,2)
+assert.ok(!message.includes('g01')&&!message.includes('g02'))
+assert.equal(calculate(live,{g01:80},'KZT','first').rule.minimum,300000)
+console.log('First and repeat purchase rules passed')
+for(const p of live.products.filter(p=>!p.hidden)){
+ const qty=p.small+(p.big||0)
+ const a=calculate(live,{[p.id]:qty},'KZT')
+ assert.equal(a.count,qty)
+ assert.equal(a.lines[0].pack,p.big?'1 кор. + 1 уп.':'1 уп.')
+}
+assert.equal(calculate(live,{pf02:828},'KZT').lines[0].pack,'1 кор.')
+assert.equal(calculate(live,{pf02:861},'KZT').lines[0].pack,'1 кор. + 1 уп. + 1 шт.')
+assert.equal(calculate(live,{br04:2},'KZT').lines[0].pack,'2 уп.')

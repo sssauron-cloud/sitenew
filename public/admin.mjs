@@ -1,4 +1,5 @@
 import {calculate,money} from './math.mjs'
+import {examples} from './partner.mjs'
 const $=s=>document.querySelector(s),el=(tag,text,parent)=>{let n=document.createElement(tag);if(text!=null)n.textContent=text;parent?.append(n);return n}
 const button=(name,fn,parent)=>{let b=el('button',name,parent);b.onclick=fn;return b}
 const editor=$('#editor'),out=$('.actions output'),codes=['KZT','USD','RUB']
@@ -56,9 +57,10 @@ function product(p){
  field(b,p,'hidden','В архиве','checkbox')
  f=fields(block('Цены за единицу'))
  for(let c of codes){let prices=p.prices[c]??=[];num(f,prices,0,'Опт '+c);num(f,prices,1,'РРЦ '+c)}
- b=block('Упаковка · Д × Ш × В (см), вес (кг)')
+ b=block('Упаковка и коробка · Д × Ш × В (см), вес (кг)')
+ el('p','Укажите количество штук товара в каждой упаковке и в целой коробке. Оставьте поле пустым, если такого варианта нет.',b)
  field(b,p,'dim','Изделие')
- for(let [k,label] of [['small','Малая'],['big','Большая']]){f=fields(b);num(f,p,k,label+' · шт.');field(f,p,k+'Dim','Размеры и вес')}
+ for(let [k,label] of [['small','В упаковке'],['big','В коробке']]){f=fields(b);num(f,p,k,label+' · шт.');field(f,p,k+'Dim','Размеры и вес')}
  b=block('Фотографии · первая на обложке');let gallery=fields(b)
  function pictures(){
  gallery.replaceChildren()
@@ -73,7 +75,7 @@ function product(p){
  button('Копировать товар',()=>add(p),editor)
 }
 function add(source){
- const id=crypto.randomUUID().slice(0,8),p={title:'Новый товар',status:'Доступен',category:d.categories[0].id,photos:[],prices:{},...structuredClone(source),id,sku:id,crm:null,hidden:false}
+ const id=crypto.randomUUID().slice(0,8),p={title:'Новый товар',status:'Доступен',category:filter||d.categories[0].id,photos:[],prices:{},...structuredClone(source),id,sku:id,crm:null,hidden:false}
  d.products.unshift(p);product(p)
 }
 function products(){
@@ -86,10 +88,19 @@ function products(){
  function list(){
  b.querySelector('table')?.remove()
  let table=el('table',null,b),head=el('tr',null,table)
- for(let label of ['Порядок','Товар','Артикул',...codes.flatMap(c=>[c+' опт',c+' РРЦ']),'Видимость'])el('th',label,head)
+ for(let label of ['Порядок','Товар','Категория','Артикул',...codes.flatMap(c=>[c+' опт',c+' РРЦ']),'Видимость'])el('th',label,head)
+ const options=d.categories.map(x=>({id:x.id,name:x.name+(x.hidden?' (скрыта)':'')}))
  for(let p of d.products.filter(p=>!!p.hidden===archive&&(!filter||p.category===filter)&&[p.title,p.shade,p.sku].join(' ').toLowerCase().includes(query.toLowerCase()))){
  let row=el('tr',null,table);move(el('td',null,row),d.products,p)
- button(p.title+' '+p.shade,()=>product(p),el('td',null,row));el('td',p.sku+(p.crm?'':' · Нет ID CRM'),row)
+ button(p.title+' '+p.shade,()=>product(p),el('td',null,row))
+ const category=field(el('td',null,row),p,'category','',options)
+ category.setAttribute('aria-label','Категория товара '+p.sku)
+ category.onchange=()=>{
+  p.category=category.value
+  out.textContent=p.sku+' → '+category.selectedOptions[0].textContent+' · Изменения не сохранены'
+  if(filter&&filter!==p.category)list()
+ }
+ el('td',p.sku+(p.crm?'':' · Нет ID CRM'),row)
  for(let c of codes)for(let i of [0,1])num(el('td',null,row),p.prices[c]??=[],i,'')
  button(archive?'Вернуть':'Скрыть',()=>{p.hidden=!p.hidden;list()},el('td',null,row))
  }
@@ -103,23 +114,59 @@ function categories(){
  button('Удалить',()=>{if(d.products.some(p=>p.category===x.id))return alert('Сначала перенесите товары');d.categories.splice(d.categories.indexOf(x),1);draw()},f)
  }
 }
-function content(){
- let b=block('Витрина и оформление заказа')
- for(let [key,title] of Object.entries({title:'Баннер · заголовок',intro:'Баннер · описание',terms:'Условия закупки',button:'Кнопка в итогах',message:'Заголовок сообщения заказа',manager:'WhatsApp менеджера'}))field(b,d,key,title,key==='terms'?'textarea':'text')
- field(b,d,'accent','Цвет кнопок','color')
- for(let k of ['logo','banner']){let panel=block(k==='logo'?'Логотип':'Баннер'),i=el('img',null,panel);i.src=d[k];upload(panel,s=>i.src=d[k]=s)}
-}
 function rules(){
  let b=block('Валюты и закупка')
+ field(b,d,'manager','WhatsApp менеджера','tel')
+ const appearance=el('details',null,b)
+ el('summary','Оформление витрины',appearance)
+ field(appearance,d,'accent','Цвет кнопок','color')
+ for(let k of ['logo','banner']){let panel=block(k==='logo'?'Логотип':'Баннер',appearance),i=el('img',null,panel);i.src=d[k];upload(panel,s=>i.src=d[k]=s)}
  field(b,d,'currency','По умолчанию',codes)
- for(let c of codes){let f=fields(b),check=field(f,{on:d.currencies.includes(c)},'on',c,'checkbox');check.onchange=()=>d.currencies=codes.filter(x=>x===c?check.checked:d.currencies.includes(x));num(f,d.minimum,c,'Минимум');num(f,d.recommend,c,'Рекомендовано');num(f,d.coef,c,'Коэффициент k')}
+ d.reorderMinimum??={KZT:150000}
+ for(let c of codes){let f=fields(b),check=field(f,{on:d.currencies.includes(c)},'on',c,'checkbox');check.onchange=()=>d.currencies=codes.filter(x=>x===c?check.checked:d.currencies.includes(x));num(f,d.minimum,c,'Первая закупка от');num(f,d.reorderMinimum,c,'Повторная закупка от');num(f,d.coef,c,'Коэффициент k')}
  field(b,d,'strict','Запретить заявки ниже минимума','checkbox')
- let f=fields(block('Тестеры'));num(f,d,'tester','От скольких штук (0 отключает)');field(f,d,'repeat','За каждые N','checkbox');field(f,d,'group','Группировать по названию','checkbox')
- button('+ Пакет поддержки',()=>{d.levels.push({name:'Пакет'});draw()},editor)
- for(let l of d.levels){let f=fields(block('Условия пакета'));field(f,l,'name','Название');field(f,l,'bonus','Бонусы по одному в строке','textarea');for(let c of codes)num(f,l,c,c);field(f,l,'hidden','Отключить','checkbox');move(f,d.levels,l)}
- d.specials??=[]
- button('+ Бонус за крупный заказ',()=>{d.specials.push({name:'Новый бонус'});draw()},editor)
- for(let l of d.specials){let f=fields(block('Крупный заказ · дополнительный бонус'));field(f,l,'name','Название');field(f,l,'bonus','Условия','textarea');for(let c of codes)num(f,l,c,c);field(f,l,'hidden','Отключить','checkbox');move(f,d.specials,l)}
+ const testers=block('Тестеры по каждой позиции')
+ el('p','Каждый оттенок считается отдельно. Ноль отключает тестеры.',testers)
+ let f=fields(testers);num(f,d,'tester','Первая закупка · тестеров на позицию при достижении минимума');num(f,d,'reorderTester','Повторная · 1 тестер за каждые N шт.')
+}
+function marketing(){
+ const model={levels:d.levels||[],specials:d.specials||[],marketingText:d.marketingText||{}}
+ examples(model)
+ const area=block('',editor,'marketing')
+ function update(){
+  Object.assign(d,model)
+  out.textContent='Есть несохранённые изменения'
+ }
+ area.addEventListener('input',update)
+ const top=block('Маркетинговая поддержка',area)
+ if(!state.live.levels.length&&!state.live.specials?.length)
+  el('p','Карточки заполнены примерами. При первой правке все пять карточек попадут в черновик. Перед публикацией проверьте пороги и скройте лишние предложения.',top)
+ const copy=model.marketingText
+ function caption(parent,key,title,value){
+  copy[key]??=value
+  field(parent,copy,key,title).placeholder=value
+ }
+ caption(top,'title','Заголовок раздела','Маркетинговая поддержка')
+ const details=el('details',null,top)
+ el('summary','Подписи карточек и прогресса',details)
+ const labels=fields(details)
+ for(const args of [['package','Перед номером','Пакет'],['current','Текущий уровень','Ваш пакет'],['from','Перед порогом','От'],['more','Перед недостающей суммой','Ещё'],['reached','При достижении порога','Порог достигнут']])caption(labels,...args)
+ caption(details,'remaining','Перед суммой до следующего уровня · {пакет} заменится названием','До пакета «{пакет}» осталось')
+ el('p','Карточки показываются по возрастанию порога. Пустое поле валюты скрывает карточку для этой валюты.',top)
+ for(const key of ['levels','specials']){
+  const tier=key==='levels',list=model[key]
+  el('h3',tier?'Пакеты поддержки':'Предложения за крупный заказ',area)
+  const grid=block('',area,'marketing-grid')
+  list.forEach((item,i)=>{
+   const card=block((tier?'Пакет ':'Предложение ')+(i+1),grid)
+   field(card,item,'name','Название')
+   field(card,item,'bonus',tier?'Преимущества · по одному в строке':'Описание','textarea')
+   const prices=fields(card)
+   for(const c of codes)num(prices,item,c,'От · '+c)
+   field(card,item,'hidden','Скрыть карточку','checkbox')
+  })
+  button(tier?'+ Пакет поддержки':'+ Предложение',()=>{list.push({name:tier?'Новый пакет':'Новое предложение',bonus:''});update();draw()},area)
+ }
 }
 function formulas(){
  const b=block('Расчёт по порядку')
@@ -160,7 +207,8 @@ function history(){
 }
 function draw(){
  $('nav').replaceChildren();editor.replaceChildren()
- ;['Товары и цены','Категории','Тексты','Условия','Формулы','Битрикс24 · '+state.orders.filter(o=>!o.success).length,'История'].forEach((label,i)=>button(label,()=>{tab=i;draw()},$('nav')).className=i===tab?'active':'')
- ;[products,categories,content,rules,formulas,crm,history][tab]()
+ const tabs=[['Товары и цены',products],['Категории',categories],['Маркетинг',marketing],['Условия',rules],['Формулы',formulas],['Битрикс24 · '+state.orders.filter(o=>!o.success).length,crm],['История',history]]
+ tabs.forEach(([label],i)=>button(label,()=>{tab=i;draw()},$('nav')).className=i===tab?'active':'')
+ tabs[tab][1]()
 }
 load().catch(()=>$('#login').hidden=false)

@@ -1,18 +1,26 @@
 ﻿import {money} from './math.mjs'
 
 export function examples(d){
+ if(d.levels?.length||d.specials?.length)return
  d.levels=[
   {name:'Знакомство',KZT:100000,bonus:'Палитра оттенков\nГид по ассортименту'},
   {name:'Коллекция',KZT:300000,bonus:'Палитра оттенков\nНабор для выкладки'},
   {name:'Витрина',KZT:800000,bonus:'Материалы для витрины\nОбучение команды'}
  ]
  d.specials=[{KZT:1200000,name:'Консультация визажиста',bonus:'Подбор ассортимента для вашей точки продаж.'},{KZT:2500000,name:'Презентация коллекции',bonus:'Встреча с командой бренда в вашем магазине.'}]
- for(const p of d.products){
-  const example={gloss:[12,72],mascara:[12,144],blush:[6,48],contour:[6,36]}[p.category]||[10,50]
-  if(p.small==null&&p.big==null)[p.small,p.big]=example
- }
 }
 function carton(big,logo){
+ if(!big)return `<svg viewBox="0 0 220 151" aria-hidden="true" class="small">
+ <defs><linearGradient id="packBody"><stop stop-color="#fff7ef"/><stop offset="1" stop-color="#edc9bc"/></linearGradient>
+ <linearGradient id="packBand"><stop stop-color="#bc8553"/><stop offset=".45" stop-color="#ffe6af"/><stop offset="1" stop-color="#c79862"/></linearGradient></defs>
+ <ellipse cx="112" cy="134" rx="95" ry="8" fill="#815f48" opacity=".12"/>
+ <path d="M14 64L60 38 206 49 160 77Z" fill="#fff4e8"/>
+ <path d="M160 77L206 49V108L160 138Z" fill="#cfa794"/>
+ <g transform="matrix(1 .089 0 1 14 64)"><rect width="146" height="61" fill="url(#packBody)"/>
+ <rect x="16" width="16" height="61" fill="url(#packBand)"/>
+ <image href="${logo}" x="55" y="18" width="68" height="27"/></g>
+ <path d="M30 65L76 39 92 40 46 67Z" fill="url(#packBand)"/>
+ </svg>`
  const id=big?'large':'small'
  const gradient=(key,colors,vertical=false)=>`<linearGradient id="${id}-${key}" x2="${vertical?0:1}" y2="${vertical?1:0}">${colors.map((color,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${color}"/>`).join('')}</linearGradient>`
  const fill=k=>'url(#'+id+'-'+k+')'
@@ -42,6 +50,21 @@ function carton(big,logo){
  <path fill="#fff" opacity=".65" d="M22 56l157 18v2L22 58z"/>
  </svg>`
 }
+function flower(index){
+ const petals=[6,9,14][index%3]
+ const ring=(count,r,angle)=>Array.from({length:count},(_,i)=>
+  `<path transform="rotate(${angle+360*i/count}) scale(${r})" d="M0 0C-16-18 -25-58 0-69C25-58 16-18 0 0ZM0 0Q-6-32 0-59Q6-32 0 0"/>`).join('')
+ return `<svg class="bloom" viewBox="-78 -78 156 156" aria-hidden="true">
+  <g stroke="currentColor" stroke-width=".95" fill="#fffaf4" fill-opacity=".47">
+  ${ring(petals,1,15)}${ring(petals,.66,15+180/petals)}
+  <circle r="11"/><circle r="6" fill="currentColor"/></g></svg>`
+}
+export function ruleText(rule,c){
+ const {title,minimum,step,kind}=rule
+ const heading=title+(minimum?' от '+money(minimum,c):'')
+ const gift=!step?'':kind==='repeat'?'1 тестер за каждые '+step+' шт. одной позиции. Оттенки считаются отдельно.':minimum?'К каждой позиции в чеке добавим тестеры — по '+step+' шт., даже если вы купили одну единицу. Каждый оттенок считается отдельно.':'Уточните условия по тестерам у менеджера.'
+ return '<b>'+heading+'</b><p class="welcome-bonus">'+(kind==='first'?'Стандартные бонусы для знакомства с продукцией. ':'')+gift+'</p>'
+}
 export function partner(d,a,c,esc,demo){
  const root=document.querySelector('#partner'),m=n=>money(n,c).replaceAll(' ','\u00a0')
  const visible=list=>(list||[]).filter(l=>!l.hidden&&l[c]!=null).sort((x,y)=>x[c]-y[c])
@@ -58,23 +81,30 @@ export function partner(d,a,c,esc,demo){
   badge=document.createElement('div');badge.id='purchase'
   document.querySelector('#intro').after(badge)
  }
- badge.textContent=d.minimum[c]?'Минимальная закупка от '+m(d.minimum[c]):d.recommend[c]?'Рекомендуем первую закупку от '+m(d.recommend[c]):''
- const progress=threshold=>a.total>=threshold?'Порог достигнут':'Ещё '+m(threshold-a.total)
+ badge.innerHTML=ruleText(a.rule,c)
+ const copy=d.marketingText||{}
+ const label=(key,fallback)=>esc(copy[key]?.trim()||fallback)
+ const progress=threshold=>a.total>=threshold?label('reached','Порог достигнут'):label('more','Ещё')+' '+m(threshold-a.total)
+ const from=label('from','От'),current=label('current','Ваш пакет')
  const next=a.next
  const old=root.querySelector('.tiers')?.scrollLeft||0
- root.innerHTML=(demo?'<div class="example">Демонстрация · Упаковки, суммы и подарки условные. Отправка отключена. <a href="/">Вернуться в каталог</a></div>':'')+
+ root.innerHTML=(demo?'<div class="example">Демонстрация · Пороги пакетов и подарки условные. Отправка отключена. <a href="/?catalog">Открыть рабочий каталог</a></div>':'')+
  `<div class="packing">
- <div><h3>Заказ коробками</h3><p>${hasBoxes?'В карточке товара выберите «+ малая» или «+ большая». На кнопке указано, сколько штук добавится в заказ.':'Уточните у менеджера, сколько штук в коробке для выбранного товара.'} В одной коробке — один товар и один оттенок.</p></div>
- <div class="cartons">${pack('small','Малая коробка')}${pack('big','Большая коробка')}</div></div>
- <div class="benefits"><div class="row"><h2>Маркетинговая поддержка</h2>${levels.length?'<b>'+(a.level?'Ваш пакет · '+esc(a.level.name):'Пакет пока не выбран')+'</b>':''}</div>
- ${next?'<p class="remaining">До пакета «'+esc(next.name)+'» осталось <b>'+m(next[c]-a.total)+'</b></p>':''}
+ <div><h3>Заказ упаковками и коробками</h3><p>${hasBoxes?'Нажмите «+ упаковка» или «+ коробка» в карточке товара. На каждой кнопке указано, сколько штук добавится в заказ.':'Вместимость упаковок и коробок уточните у менеджера.'} Внутри — один товар одного оттенка.</p></div>
+ <div class="cartons">${pack('small','Упаковка')}${pack('big','Коробка')}</div></div>
+ <div class="benefits"><div class="row"><h2>${label('title','Маркетинговая поддержка')}</h2>${a.level?'<b>'+current+' · '+esc(a.level.name)+'</b>':''}</div>
+ ${next?'<p class="remaining">'+label('remaining','До пакета «{пакет}» осталось').replaceAll('{пакет}',()=>esc(next.name))+' <b>'+m(next[c]-a.total)+'</b></p>':''}
  ${levels.length?'<div class="tiers">'+levels.map((l,i)=>`<section class="${a.level===l?'current':''}">
- <h3><b>${i+1}</b>${esc(l.name)}</h3><p>От ${m(l[c])}</p><strong>${a.level===l?'Ваш пакет':progress(l[c])}</strong>
- ${(l.bonus||'').split('\n').filter(Boolean).map(s=>'<div>✓　'+esc(s)+'</div>').join('')}</section>`).join('')+'</div>':
- '<p>'+(d.tester?'Тестеры в подарок · '+a.testers+' шт.':'Условия получения тестеров и материалов для магазина уточните у менеджера.')+'</p>'}
+ <div class="tier-head">${flower(i)}<span>${label('package','Пакет')} ${String(i+1).padStart(2,'0')}</span>
+ <h3>${esc(l.name)}</h3><b>${from} ${m(l[c])}</b></div>
+ <ul>${(l.bonus||'').split('\n').filter(Boolean).map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+ <footer><span>${a.level===l?'✓ '+current:progress(l[c])}</span>
+ <progress aria-label="Прогресс закупки" value="${a.total}" max="${l[c]||1}"></progress></footer></section>`).join('')+'</div>':
+ '<p>'+(d.tester?'Тестеры в подарок · '+a.testers+' шт.':'Условия предоставления материалов для магазина уточните у менеджера.')+'</p>'}
  </div>
- <div class="specials">${specials.length?specials.map(l=>`<section><b>От ${m(l[c])}</b><h3>${esc(l.name)}</h3><p>${esc(l.bonus)}</p><strong>${progress(l[c])}</strong></section>`).join(''):
+ <div class="specials">${specials.length?specials.map((l,i)=>`<section>${flower(i+1)}<b>${from} ${m(l[c])}</b><h3>${esc(l.name)}</h3><p>${esc(l.bonus)}</p><strong>${progress(l[c])}</strong></section>`).join(''):
  '<section><h3>Крупный заказ</h3><p>Укажите объём закупки в заявке. Менеджер уточнит, какая поддержка доступна вашему магазину.</p></section>'}</div>`
  if(old&&root.querySelector('.tiers'))root.querySelector('.tiers').scrollLeft=old
 }
+
 
