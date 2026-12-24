@@ -28,7 +28,9 @@ export async function orderImage(order,currency,logo){
   return {title,shade,height,q,cost,gift}
  })
  const end=268+rows.reduce((sum,r)=>sum+r.height,0)
- const height=end+286
+ const gifts=[order.level,...(order.extras||[])].filter(Boolean)
+  .flatMap(l=>(l.bonus||'').split('\n')).filter(Boolean)
+ const height=end+286+(gifts.length?105+gifts.length*43:0)
  const scale=Math.min(1,15000/height,Math.sqrt(15500000/(1080*height)))
  canvas.width=Math.ceil(1080*scale)
  canvas.height=Math.ceil(height*scale)
@@ -78,5 +80,9 @@ export async function orderImage(order,currency,logo){
  text('К оплате',60,end+148,font(29),muted)
  if(order.testers)text('Тестеры · '+order.testers+' шт.',1020,end+148,font(27),muted,'right')
  text(price(order.total),58,end+206,font(68,600),ink,'left',952)
+ if(gifts.length){
+  text('Подарки к заказу',60,end+338,font(31,700),ink)
+  gifts.forEach((line,i)=>text(line,60,end+389+i*43,font(28,400),muted))
+ }
  return canvas
 }

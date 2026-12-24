@@ -1,11 +1,9 @@
 ﻿import {calculate,money,summary,available,purchaseRule,receiptLines} from './math.mjs'
-import {partner,examples,ruleText} from './partner.mjs'
+import {partner,ruleText} from './partner.mjs'
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const preview=location.search==='?preview'
 let d=await (await fetch(preview?'/api/preview':'/api/catalog')).json()
-const localPreview=['127.0.0.1','localhost','[::1]'].includes(location.hostname)&&!location.search&&
- !d.levels.length&&!d.specials?.length
-const demo=localPreview||location.search==='?demo'
+const demo=location.search==='?demo'
 const key=demo?'demoCart':preview?'previewCart':'senCart',saved=JSON.parse(localStorage.getItem(key)||'{}')
 let kind=saved.kind==='first'?'first':'repeat'
 let cart=saved.cart||{},c=d.currencies.includes(saved.c)?saved.c:d.currency,cat='',a,uid=saved.uid||crypto.randomUUID(),changed=saved.version&&saved.version!==d.version
@@ -16,7 +14,7 @@ function modal(content){
  popup.showModal()
 }
 function setup(){
- if(demo)examples(d)
+
  document.body.style.setProperty('--accent',d.accent)
  $('#logo').src=d.logo
  $('.poster').style.backgroundImage='url("'+d.banner+'")'
@@ -102,7 +100,7 @@ function total(){
  $('#bag b').textContent=Object.values(cart).reduce((x,y)=>x+y,0)
  const low=a.total<a.rule.minimum,target=low?a.rule.minimum:a.next?.[c]
  const row=(x,y,cl='')=>'<div class="row '+cl+'"><span>'+x+'</span><b>'+y+'</b></div>'
- aside.innerHTML='<button class="mobile row"><b>Мой заказ · '+$('#bag b').textContent+' шт.</b><b>'+(a.bad.length?'Проверьте цены':m(a.total))+' '+(aside.classList.contains('open')?'⌄':'⌃')+'</b></button><div class="inside"><div class="row"><h2>Мой заказ</h2><small>'+a.count+' шт.</small></div><hr><div class="bill">'+row('К оплате · '+c,'<span class="amount">'+m(a.total)+'</span>')+row('Выручка по РРЦ',m(a.revenue))+row('Валовая прибыль',m(a.profit),'profit')+(a.discount?row('Скидка',m(a.discount)):'')+'</div><div class="support"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 7-4 12 8c5-12 11 0 0 0"/></svg><b>'+esc(a.level?.name||'Поддержка партнёров')+'</b>'+(a.level?'<p>'+esc(a.level.bonus)+'</p>':'')+(target?'<progress max="'+target+'" value="'+a.total+'"></progress>'+(low?'До минимума ещё '+m(target-a.total):'До пакета «'+esc(a.next.name)+'» ещё '+m(target-a.total)):'')+(a.rule.step?'<p><b>Тестеры в подарок · '+a.testers+' шт.</b></p>':'')+'</div><small>Предварительный расчёт без доставки, налогов и расходов магазина.</small><hr>'+(changed?'<p class="warning">Прайс или условия обновлены. Проверьте расчёт.</p>':'')+'<p class="order-kind">'+a.rule.title+(a.rule.minimum?' от '+m(a.rule.minimum):'')+'</p>'+a.bad.map(id=>'<p class="warning">'+esc(id)+' · Недоступно в '+c+' <button data-remove="'+esc(id)+'">Удалить ×</button></p>').join('')+'<button class="primary" '+(!a.count||a.bad.length?'disabled':'')+'>'+esc(d.button)+' →</button><button class="reset">Сбросить заказ</button></div>'
+ aside.innerHTML='<button class="mobile row"><b>Мой заказ · '+$('#bag b').textContent+' шт.</b><b>'+(a.bad.length?'Проверьте цены':m(a.total))+' '+(aside.classList.contains('open')?'⌄':'⌃')+'</b></button><div class="inside"><div class="row"><h2>Мой заказ</h2><small>'+a.count+' шт.</small></div><hr><div class="bill">'+row('К оплате · '+c,'<span class="amount">'+m(a.total)+'</span>')+row('Выручка по РРЦ',m(a.revenue))+row('Валовая прибыль',m(a.profit),'profit')+(a.discount?row('Скидка',m(a.discount)):'')+'</div><div class="support"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 7-4 12 8c5-12 11 0 0 0"/></svg><b>'+esc(a.level?.name||'Поддержка партнёров')+'</b>'+(a.level?'<p class="earned-gifts">'+esc(a.level.bonus)+'</p>':'')+(target?'<progress max="'+target+'" value="'+a.total+'"></progress>'+(low?'До минимума ещё '+m(target-a.total):'До пакета «'+esc(a.next.name)+'» ещё '+m(target-a.total)):'')+(a.rule.step?'<p><b>Тестеры в подарок · '+a.testers+' шт.</b></p>':'')+'</div><small>Предварительный расчёт без доставки, налогов и расходов магазина.</small><hr>'+(changed?'<p class="warning">Прайс или условия обновлены. Проверьте расчёт.</p>':'')+'<p class="order-kind">'+a.rule.title+(a.rule.minimum?' от '+m(a.rule.minimum):'')+'</p>'+a.bad.map(id=>'<p class="warning">'+esc(id)+' · Недоступно в '+c+' <button data-remove="'+esc(id)+'">Удалить ×</button></p>').join('')+'<button class="primary" '+(!a.count||a.bad.length?'disabled':'')+'>'+esc(d.button)+' →</button><button class="reset">Сбросить заказ</button></div>'
  $('.mobile').onclick=()=>{aside.classList.toggle('open');total()}
  $('.reset').onclick=()=>{if(confirm('Очистить заказ?')){cart={};kind="repeat";uid=crypto.randomUUID();form.reset();render();localStorage.removeItem(key)}}
  aside.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];uid=crypto.randomUUID();render()})
@@ -177,7 +175,7 @@ form.onsubmit=async e=>{
 async function refresh(){
  if(preview||order.open)return
  const next=await (await fetch('/api/catalog')).json()
- if(next.version!==d.version){if(localPreview&&(next.levels.length||next.specials?.length)){location.reload();return}d=next;cat='';changed=true;uid=crypto.randomUUID();if(!d.currencies.includes(c))c=d.currency;setup()}
+ if(next.version!==d.version){d=next;cat='';changed=true;uid=crypto.randomUUID();if(!d.currencies.includes(c))c=d.currency;setup()}
 }
 document.addEventListener('pointerdown',e=>{if(aside.classList.contains('open')&&!aside.contains(e.target)&&!order.open){aside.classList.remove('open');total()}})
 if(demo){

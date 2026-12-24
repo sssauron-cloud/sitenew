@@ -1,14 +1,5 @@
 ﻿import {money} from './math.mjs'
 
-export function examples(d){
- if(d.levels?.length||d.specials?.length)return
- d.levels=[
-  {name:'Знакомство',KZT:100000,bonus:'Палитра оттенков\nГид по ассортименту'},
-  {name:'Коллекция',KZT:300000,bonus:'Палитра оттенков\nНабор для выкладки'},
-  {name:'Витрина',KZT:800000,bonus:'Материалы для витрины\nОбучение команды'}
- ]
- d.specials=[{KZT:1200000,name:'Консультация визажиста',bonus:'Подбор ассортимента для вашей точки продаж.'},{KZT:2500000,name:'Презентация коллекции',bonus:'Встреча с командой бренда в вашем магазине.'}]
-}
 function carton(big,logo){
  if(!big)return `<svg viewBox="0 0 220 151" aria-hidden="true" class="small">
  <defs><linearGradient id="packBody"><stop stop-color="#fff7ef"/><stop offset="1" stop-color="#edc9bc"/></linearGradient>
@@ -88,7 +79,7 @@ export function partner(d,a,c,esc,demo){
  const from=label('from','От'),current=label('current','Ваш пакет')
  const next=a.next
  const old=root.querySelector('.tiers')?.scrollLeft||0
- root.innerHTML=(demo?'<div class="example">Демонстрация · Пороги пакетов и подарки условные. Отправка отключена. <a href="/?catalog">Открыть рабочий каталог</a></div>':'')+
+ root.innerHTML=(demo?'<div class="example">Предпросмотр · Отправка отключена. <a href="/?catalog">Открыть рабочий каталог</a></div>':'')+
  `<div class="packing">
  <div><h3>Заказ упаковками и коробками</h3><p>${hasBoxes?'Нажмите «+ упаковка» или «+ коробка» в карточке товара. На каждой кнопке указано, сколько штук добавится в заказ.':'Вместимость упаковок и коробок уточните у менеджера.'} Внутри — один товар одного оттенка.</p></div>
  <div class="cartons">${pack('small','Упаковка')}${pack('big','Коробка')}</div></div>
@@ -102,8 +93,7 @@ export function partner(d,a,c,esc,demo){
  <progress aria-label="Прогресс закупки" value="${a.total}" max="${l[c]||1}"></progress></footer></section>`).join('')+'</div>':
  '<p>'+(d.tester?'Тестеры в подарок · '+a.testers+' шт.':'Условия предоставления материалов для магазина уточните у менеджера.')+'</p>'}
  </div>
- <div class="specials">${specials.length?specials.map((l,i)=>`<section>${flower(i+1)}<b>${from} ${m(l[c])}</b><h3>${esc(l.name)}</h3><p>${esc(l.bonus)}</p><strong>${progress(l[c])}</strong></section>`).join(''):
- '<section><h3>Крупный заказ</h3><p>Укажите объём закупки в заявке. Менеджер уточнит, какая поддержка доступна вашему магазину.</p></section>'}</div>`
+ <div class="specials">${specials.map((l,i)=>`<section>${flower(i+1)}<b>${from} ${m(l[c])}</b><h3>${esc(l.name)}</h3><p>${esc(l.bonus)}</p><strong>${progress(l[c])}</strong></section>`).join('')}</div>`
  if(old&&root.querySelector('.tiers'))root.querySelector('.tiers').scrollLeft=old
 }
 

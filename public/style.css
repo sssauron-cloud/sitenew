@@ -136,3 +136,5 @@ dialog{margin:auto;width:min(94%,650px);color:inherit;padding:32px;max-height:90
 .photo img{border-radius:10px}
 .photo.studio img{width:100%;height:100%;object-fit:cover;object-position:center 53%}
 .photo.studio button{top:6px;right:6px}
+
+.specials:empty{display:none}#partner .benefits{grid-column:1/-1}.earned-gifts{white-space:pre-line;margin-top:8px;line-height:1.7}

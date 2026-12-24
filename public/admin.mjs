@@ -1,5 +1,4 @@
 import {calculate,money} from './math.mjs'
-import {examples} from './partner.mjs'
 const $=s=>document.querySelector(s),el=(tag,text,parent)=>{let n=document.createElement(tag);if(text!=null)n.textContent=text;parent?.append(n);return n}
 const button=(name,fn,parent)=>{let b=el('button',name,parent);b.onclick=fn;return b}
 const editor=$('#editor'),out=$('.actions output'),codes=['KZT','USD','RUB']
@@ -131,7 +130,7 @@ function rules(){
 }
 function marketing(){
  const model={levels:d.levels||[],specials:d.specials||[],marketingText:d.marketingText||{}}
- examples(model)
+
  const area=block('',editor,'marketing')
  function update(){
   Object.assign(d,model)
@@ -139,8 +138,6 @@ function marketing(){
  }
  area.addEventListener('input',update)
  const top=block('Маркетинговая поддержка',area)
- if(!state.live.levels.length&&!state.live.specials?.length)
-  el('p','Карточки заполнены примерами. При первой правке все пять карточек попадут в черновик. Перед публикацией проверьте пороги и скройте лишние предложения.',top)
  const copy=model.marketingText
  function caption(parent,key,title,value){
   copy[key]??=value
@@ -158,7 +155,7 @@ function marketing(){
   el('h3',tier?'Пакеты поддержки':'Предложения за крупный заказ',area)
   const grid=block('',area,'marketing-grid')
   list.forEach((item,i)=>{
-   const card=block((tier?'Пакет ':'Предложение ')+(i+1),grid)
+   const card=block((tier?'Пакет ':'Предложение ')+(i+1)+' · '+codes.filter(c=>item[c]!=null).join(' / '),grid)
    field(card,item,'name','Название')
    field(card,item,'bonus',tier?'Преимущества · по одному в строке':'Описание','textarea')
    const prices=fields(card)

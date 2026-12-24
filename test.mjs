@@ -62,3 +62,27 @@ for(const p of live.products.filter(p=>!p.hidden)){
 assert.equal(calculate(live,{pf02:828},'KZT').lines[0].pack,'1 кор.')
 assert.equal(calculate(live,{pf02:861},'KZT').lines[0].pack,'1 кор. + 1 уп. + 1 шт.')
 assert.equal(calculate(live,{br04:2},'KZT').lines[0].pack,'2 уп.')
+for(const [currency,tiers] of Object.entries({
+ KZT:[[300000,25,5],[600000,60,10],[1000000,110,15]],
+ USD:[[1200,60,10,5],[2200,100,20,10],[6600,300,50,25]]
+})){
+ const data=structuredClone(live)
+ const product=data.products[0]
+ for(const [i,[threshold]] of tiers.entries()){
+  for(const delta of [-0.01,0,0.01]){
+   const price=threshold+delta
+   product.prices[currency]=[price,price*2]
+   const a=calculate(data,{[product.id]:1},currency)
+   const index=delta<0?i-1:i
+   assert.equal(a.total,price)
+   assert.equal(a.level?.[currency],tiers[index]?.[0])
+   assert.equal(a.next?.[currency],tiers[index+1]?.[0])
+   assert.equal(a.extras.length,0)
+   if(index>=0){
+    assert.deepEqual(a.level.bonus.match(/[0-9]+/g).map(Number),tiers[index].slice(1))
+    assert.ok(summary(data,a,currency,{}).includes(a.level.bonus))
+   }
+  }
+ }
+}
+console.log('KZT and USD gift tiers passed')
